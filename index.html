@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pequeño Mundo de Pio Pio 🐥💖</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+height:100vh;
+background:linear-gradient(180deg,#ffe4e9,#fff);
+font-family:'Segoe UI',sans-serif;
+text-align:center;
+overflow:hidden;
+color:#333;
+}
+
+/* Decoración superior */
+.header{
+padding:30px;
+font-size:28px;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+/* Pollitos decorativos */
+.chick{
+position:absolute;
+font-size:40px;
+animation:float 10s linear infinite;
+opacity:0.9;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Globos */
+.balloon{
+position:absolute;
+width:40px;
+height:50px;
+background:#ff4d6d;
+border-radius:50% 50% 50% 50%;
+animation:rise 12s linear infinite;
+opacity:0.8;
+}
+
+@keyframes rise{
+from{transform:translateY(110vh);}
+to{transform:translateY(-20vh);}
+}
+
+/* Contenedor central */
+.container{
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,77,109,0.2);
+max-width:500px;
+margin:0 auto;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+button{
+padding:12px 25px;
+background:#ff4d6d;
+border:none;
+border-radius:30px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Pequeño mundo de Pio Pio 🐥💖</div>
+
+<div class="container">
+<h1>Para ti</h1>
+<p>
+Me gusta tu risa.<br>
+Me gusta tu voz.<br>
+Me gusta cuando te emocionas.<br>
+Me gusta todo de ti.<br><br>
+
+Eres mi prioridad.<br>
+Pio Pio 🐥 es especial para mí.
+</p>
+
+<button id="musicBtn">🎵 Tocar música</button>
+</div>
+
+<script>
+
+/* Pollitos decorativos */
+const chicks = ["🐥","🐤","🐣"];
+for(let i=0;i<25;i++){
+let c=document.createElement("div");
+c.className="chick";
+c.innerHTML=chicks[Math.floor(Math.random()*chicks.length)];
+c.style.left=Math.random()*100+"vw";
+c.style.animationDuration=(6+Math.random()*8)+"s";
+document.body.appendChild(c);
+}
+
+/* Globos */
+for(let i=0;i<18;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(8+Math.random()*6)+"s";
+document.body.appendChild(b);
+}
+
+/* Música al tocar */
+document.getElementById("musicBtn").addEventListener("click",function(){
+let iframe=document.createElement("iframe");
+iframe.src="https://www.youtube.com/embed/a_wBQrUdcvk?autoplay=1&loop=1&playlist=a_wBQrUdcvk";
+iframe.width="0";
+iframe.height="0";
+iframe.allow="autoplay";
+document.body.appendChild(iframe);
+});
+
+/* Pollitos que aparecen al mover el mouse */
+document.addEventListener("mousemove",function(e){
+let chick=document.createElement("div");
+chick.className="chick";
+chick.innerHTML="🐥";
+chick.style.left=e.clientX+"px";
+chick.style.top=e.clientY+"px";
+chick.style.animationDuration="5s";
+document.body.appendChild(chick);
+setTimeout(()=>chick.remove(),5000);
+});
+
+</script>
+
+</body>
+</html>
